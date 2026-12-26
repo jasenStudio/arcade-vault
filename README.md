@@ -11,7 +11,16 @@ https://github.com/Klerith/fernando-skills
 
 ## Skills usadas
 
-## Hola mundo
 ```bash
 npx skills@latest add Klerith/fernando-skills
+```
 
+## Commands
+
+```bash
+npm run dev      # dev server, http://localhost:3000
+npm run build    # production build
+npm run start    # serve the build
+npm run lint     # ESLint (flat config); single file: npm run lint -- app/page.tsx
+npx next typegen && npx tsc --noEmit   # typecheck; typegen creates route types such as LayoutProps
+```

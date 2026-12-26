@@ -14,17 +14,11 @@ Current state: untouched Create Next App scaffold (`app/layout.tsx`, `app/page.t
 
 The README mandates spec-first development using the `/spec` and `/spec-impl` skills from https://github.com/Klerith/fernando-skills (install: `npx skills@latest add Klerith/fernando-skills`). Write the spec before implementing a feature.
 
-## Commands
-
-```bash
-npm run dev      # dev server, http://localhost:3000
-npm run build    # production build
-npm run start    # serve the build
-npm run lint     # ESLint (flat config); single file: npm run lint -- app/page.tsx
-npx next typegen && npx tsc --noEmit   # typecheck; typegen creates route types such as LayoutProps
-```
 
 No test runner is configured.
+
+## Skills
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
 
 ## Architecture notes
 
