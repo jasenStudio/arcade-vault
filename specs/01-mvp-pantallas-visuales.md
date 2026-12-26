@@ -53,7 +53,7 @@ export type Game = {
 
 export type ScoreRow = { rank: number; name: string; score: number; date: string };
 
-export const GAMES: Game[];                     // los 8 juegos de la plantilla
+export const GAMES: Game[];                     // los 8 juegos; definidos en lib/games-data.ts, re-exportados aquí
 export const CATS: ("TODOS" | Category)[];
 export function seededScores(seed: number, count?: number): ScoreRow[];
 ```
