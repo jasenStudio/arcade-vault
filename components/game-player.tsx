@@ -12,17 +12,30 @@ export function GamePlayer({ game }: { game: Game }) {
   const { user } = useSession();
   const [run, setRun] = useState(START);
   const [paused, setPaused] = useState(false);
-  const name = user?.name ?? "INVITADO";
+  const [over, setOver] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [typed, setTyped] = useState<string | null>(null); // null: sin editar
+  const name = typed ?? user?.name ?? "INVITADO";
+
+  const restart = () => {
+    setRun(START);
+    setPaused(false);
+    setOver(false);
+    setSaved(false);
+  };
 
   // <Activity> conserva el estado al salir de la ruta: se reinicia para empezar partida nueva.
   useLayoutEffect(() => () => {
     setRun(START);
     setPaused(false);
+    setOver(false);
+    setSaved(false);
+    setTyped(null);
   }, []);
 
   // Juego simulado.
   useEffect(() => {
-    if (paused) return;
+    if (paused || over) return;
     const t = setInterval(() => {
       const points = Math.floor(10 + Math.random() * 90);
       setRun(({ score, level }) => {
@@ -31,7 +44,7 @@ export function GamePlayer({ game }: { game: Game }) {
       });
     }, 220);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, over]);
 
   return (
     <div className="av-player fade-in">
@@ -44,6 +57,7 @@ export function GamePlayer({ game }: { game: Game }) {
         </div>
         <div className="hud-actions">
           <button className="btn yellow" onClick={() => setPaused((p) => !p)}>{paused ? "REANUDAR" : "PAUSA"}</button>
+          <button className="btn magenta" onClick={() => setOver(true)}>FIN</button>
           <Link href={`/juegos/${game.id}`} className="btn ghost">SALIR</Link>
         </div>
       </div>
@@ -72,6 +86,29 @@ export function GamePlayer({ game }: { game: Game }) {
           <span>CARGA · 1MB</span>
         </div>
       </div>
+
+      {over && (
+        <div className="modal-bd">
+          <div className="modal">
+            <h2>FIN DEL JUEGO</h2>
+            <div className="final-label">PUNTUACIÓN FINAL</div>
+            <div className="final">{run.score.toLocaleString("es-ES")}</div>
+            {!saved ? (
+              <div className="input-row">
+                <input value={name} onChange={(e) => setTyped(e.target.value.toUpperCase().slice(0, 10))} placeholder="TUS INICIALES" />
+                {/* Mock: no se persiste, solo muestra el aviso. */}
+                <button className="btn yellow" onClick={() => setSaved(true)}>GUARDAR PUNTUACIÓN</button>
+              </div>
+            ) : (
+              <div className="toast-saved">▸ PUNTUACIÓN GUARDADA_</div>
+            )}
+            <div className="actions">
+              <button className="btn" onClick={restart}>JUGAR DE NUEVO</button>
+              <Link href="/" className="btn magenta">VOLVER AL VAULT</Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
