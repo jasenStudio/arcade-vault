@@ -22,7 +22,7 @@ export function AuthForm() {
 
   const enter = (user: User) => {
     setUser(user);
-    router.push("/");
+    router.push("/biblioteca");
   };
 
   // Mock: no se valida ni se envía nada.
