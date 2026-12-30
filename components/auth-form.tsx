@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useLayoutEffect, useState, type FormEvent } from "react";
+import { useLayoutEffect, useState, type SubmitEvent } from "react";
 import { useSession, type User } from "./session";
 
 export function AuthForm() {
@@ -26,7 +26,7 @@ export function AuthForm() {
   };
 
   // Mock: no se valida ni se envía nada.
-  const submit = (e: FormEvent) => {
+  const submit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     enter({ name: (username || "PLAYER1").toUpperCase().slice(0, 10) });
   };
