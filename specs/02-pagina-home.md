@@ -1,6 +1,6 @@
 # SPEC 02 — Página de inicio
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-30
 > **Objective:** Mostrar en `/` la landing de `references/templates/home-about/`, mover la biblioteca a `/biblioteca` y actualizar la navegación.
@@ -81,17 +81,17 @@ Antes de escribir código: leer en `node_modules/next/dist/docs/` las guías de 
 
 ## Acceptance criteria
 
-- [ ] `npm run lint`, `npx next typegen && npx tsc --noEmit` y `npm run build` terminan sin errores.
-- [ ] `/`, `/biblioteca` y `/acerca-de` cargan sin errores ni avisos de hidratación en consola.
-- [ ] `/` muestra hero, las cuatro secciones numeradas (`// 01` a `// 04`), stats y CTA final.
-- [ ] El home muestra 6 mini tarjetas; cada una abre su `/juegos/[id]`.
-- [ ] Cada enlace de la tabla "Rutas y enlaces" lleva a su destino.
-- [ ] La nav tiene los cuatro enlaces, en escritorio y en el menú móvil.
-- [ ] El estado activo de la nav cumple la regla descrita arriba.
-- [ ] `/biblioteca` conserva búsqueda, filtros y "NO HAY RESULTADOS".
-- [ ] Las secciones aparecen al hacer scroll, también al volver a `/` desde otra ruta.
-- [ ] En móvil (390px) el home no tiene scroll horizontal de página.
-- [ ] El home coincide visualmente con la pantalla de inicio de `arcade-vault-standalone.html`.
+- [x] `npm run lint`, `npx next typegen && npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] `/`, `/biblioteca` y `/acerca-de` cargan sin errores ni avisos de hidratación en consola.
+- [x] `/` muestra hero, las cuatro secciones numeradas (`// 01` a `// 04`), stats y CTA final.
+- [x] El home muestra 6 mini tarjetas; cada una abre su `/juegos/[id]`.
+- [x] Cada enlace de la tabla "Rutas y enlaces" lleva a su destino.
+- [x] La nav tiene los cuatro enlaces, en escritorio y en el menú móvil.
+- [x] El estado activo de la nav cumple la regla descrita arriba.
+- [x] `/biblioteca` conserva búsqueda, filtros y "NO HAY RESULTADOS".
+- [x] Las secciones aparecen al hacer scroll, también al volver a `/` desde otra ruta.
+- [x] En móvil (390px) el home no tiene scroll horizontal de página.
+- [x] El home coincide visualmente con la pantalla de inicio de `arcade-vault-standalone.html`.
 
 ---
 
