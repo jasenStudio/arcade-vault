@@ -40,5 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# .playwright-mcp
+
+/.playwright-mcp/*
+!.playwright-mcp/.gitkeep
+
 # screenshots de Playwright
 /.playwright-mcp-screen-shot/
+!.playwright-mcp-screen-shot/.gitkeep
