@@ -15,8 +15,10 @@ export function NavView({ pathname }: { pathname: string | null }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
-  const library = pathname === "/" || pathname?.startsWith("/juegos") ? "active" : "";
+  const home = pathname === "/" ? "active" : "";
+  const library = pathname === "/biblioteca" || pathname?.startsWith("/juegos") ? "active" : "";
   const hall = pathname === "/salon" ? "active" : "";
+  const about = pathname === "/acerca-de" ? "active" : "";
   const auth = pathname === "/auth" ? "active" : "";
 
   return (
@@ -27,8 +29,10 @@ export function NavView({ pathname }: { pathname: string | null }) {
           <div className="logo-text neon-cyan">ARCADE <span className="neon-magenta">VAULT</span></div>
         </Link>
         <div className="links">
-          <Link href="/" className={library}>Biblioteca</Link>
+          <Link href="/" className={home}>Inicio</Link>
+          <Link href="/biblioteca" className={library}>Biblioteca</Link>
           <Link href="/salon" className={hall}>Salón de la Fama</Link>
+          <Link href="/acerca-de" className={about}>Acerca de</Link>
         </div>
         <div className="spacer"></div>
         <div className="coin-counter">
@@ -46,8 +50,10 @@ export function NavView({ pathname }: { pathname: string | null }) {
       <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={close}></div>
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>MENÚ</div>
-        <Link href="/" className={library} onClick={close}>Biblioteca</Link>
+        <Link href="/" className={home} onClick={close}>Inicio</Link>
+        <Link href="/biblioteca" className={library} onClick={close}>Biblioteca</Link>
         <Link href="/salon" className={hall} onClick={close}>Salón de la Fama</Link>
+        <Link href="/acerca-de" className={about} onClick={close}>Acerca de</Link>
         <Link href="/auth" className={auth} onClick={close}>{user ? "Cuenta" : "Iniciar Sesión"}</Link>
         <div style={{ flex: 1 }}></div>
         <div className="pixel" style={{ fontSize: 9, color: "var(--ink-faint)", letterSpacing: "0.16em" }}>CRÉDITOS · 03</div>
