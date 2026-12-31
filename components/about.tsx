@@ -1,4 +1,6 @@
 import type { Game } from "@/lib/games";
+import { ContactForm } from "./contact-form";
+import { Reveal } from "./reveal";
 
 type HighlightIconKind = "HEART" | "BROWSER" | "PLANT";
 
@@ -65,7 +67,7 @@ export function About() {
         </div>
       </section>
 
-      <div className="about-divider" aria-hidden="true">
+      <Reveal as="div" className="about-divider" aria-hidden="true">
         <div className="div-bar"></div>
         <div className="div-pixels">
           {Array.from({ length: 24 }, (_, i) => (
@@ -73,7 +75,11 @@ export function About() {
           ))}
         </div>
         <div className="div-bar"></div>
-      </div>
+      </Reveal>
+
+      <Reveal className="about-contact">
+        <ContactForm />
+      </Reveal>
     </div>
   );
 }
