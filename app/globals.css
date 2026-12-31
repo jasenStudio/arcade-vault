@@ -1312,4 +1312,8 @@
   .term-body .dim { color: var(--ink-dim); }
   .term-body .success { margin-top: 12px; color: var(--green); text-shadow: 0 0 6px rgba(0,255,136,0.45); font-weight: 700; white-space: pre-wrap; }
   .term-body .caret { animation: blink 1s steps(1) infinite; }
+  .terminal-success.terminal-error { border-color: #ff5f56; box-shadow: 0 0 22px rgba(255,95,86,0.25); }
+  .term-body .error { margin-top: 12px; color: #ff5f56; font-weight: 700; }
+  .contact-form .btn:disabled { cursor: wait; opacity: 0.6; }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 }

@@ -1,6 +1,6 @@
 # SPEC 03 — Página "Acerca de" y contacto
 
-> **Status:** Aprobado
+> **Status:** implementado
 > **Depends on:** SPEC 01, SPEC 02
 > **Date:** 2026-12-30
 > **Objective:** Reemplazar el placeholder de `/acerca-de` por la página de `references/templates/home-about/about.jsx`, con un formulario de contacto que envía el mensaje por correo mediante Resend.
@@ -103,19 +103,19 @@ Para el paso 6 en adelante, el usuario debe crear `.env.local` con su API key.
 
 ## Acceptance criteria
 
-- [ ] `npm run lint`, `npx next typegen && npx tsc --noEmit` y `npm run build` terminan sin errores.
-- [ ] `npm run build` funciona sin `.env.local`.
-- [ ] `/acerca-de` carga sin errores ni avisos de hidratación y ya no muestra "PRÓXIMAMENTE".
-- [ ] La página coincide visualmente con "Acerca de" de `arcade-vault-standalone.html`.
-- [ ] En 390px no hay scroll horizontal y destacados y contacto quedan en una columna.
-- [ ] Divisor y contacto aparecen al hacer scroll, también al volver desde otra ruta.
-- [ ] Enviar con un campo vacío o solo espacios produce "shake" y ninguna petición.
-- [ ] Un envío válido llega a `CONTACT_TO_EMAIL` con asunto, nombre, correo y mensaje; "Responder" apunta al visitante.
-- [ ] Tras el éxito se ve la terminal con el nombre en mayúsculas; "ENVIAR OTRO MENSAJE" deja el formulario vacío.
-- [ ] Mientras envía, el botón está deshabilitado y un doble clic manda un solo correo.
-- [ ] Con una API key inválida aparece la terminal de error y "REINTENTAR" conserva los datos.
-- [ ] Con el honeypot relleno no llega ningún correo.
-- [ ] `RESEND_API_KEY` no aparece en el bundle del cliente (`.next/static`) ni en el repositorio.
+- [x] `npm run lint`, `npx next typegen && npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] `npm run build` funciona sin `.env.local`.
+- [x] `/acerca-de` carga sin errores ni avisos de hidratación y ya no muestra "PRÓXIMAMENTE".
+- [x] La página coincide visualmente con "Acerca de" de `arcade-vault-standalone.html`.
+- [x] En 390px no hay scroll horizontal y destacados y contacto quedan en una columna.
+- [x] Divisor y contacto aparecen al hacer scroll, también al volver desde otra ruta.
+- [x] Enviar con un campo vacío o solo espacios produce "shake" y ninguna petición.
+- [x] Un envío válido llega a `CONTACT_TO_EMAIL` con asunto, nombre, correo y mensaje; "Responder" apunta al visitante.
+- [x] Tras el éxito se ve la terminal con el nombre en mayúsculas; "ENVIAR OTRO MENSAJE" deja el formulario vacío.
+- [x] Mientras envía, el botón está deshabilitado y un doble clic manda un solo correo.
+- [x] Con una API key inválida aparece la terminal de error y "REINTENTAR" conserva los datos.
+- [x] Con el honeypot relleno no llega ningún correo.
+- [x] `RESEND_API_KEY` no aparece en el bundle del cliente (`.next/static`) ni en el repositorio.
 
 ---
 
