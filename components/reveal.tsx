@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
 
-// <section> que aparece al entrar en pantalla (clases .reveal / .reveal.in).
-export function Reveal({ className, children }: { className: string; children: ReactNode }) {
-  const ref = useRef<HTMLElement>(null);
+// Bloque (<section> por defecto) que aparece al entrar en pantalla (clases .reveal / .reveal.in).
+export function Reveal({
+  as: Tag = "section",
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"div"> & { as?: "section" | "div"; className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -22,9 +26,5 @@ export function Reveal({ className, children }: { className: string; children: R
     return () => io.disconnect();
   }, []);
 
-  return (
-    <section ref={ref} className={`${className} reveal`}>
-      {children}
-    </section>
-  );
+  return <Tag ref={ref} className={`${className} reveal`} {...props} />;
 }

@@ -24,3 +24,20 @@ npm run start    # serve the build
 npm run lint     # ESLint (flat config); single file: npm run lint -- app/page.tsx
 npx next typegen && npx tsc --noEmit   # typecheck; typegen creates route types such as LayoutProps
 ```
+## Configuración del formulario de contacto
+
+El formulario de `/acerca-de` envía los mensajes por correo con [Resend](https://resend.com). La app compila sin estas variables.
+
+```bash
+cp .env.template .env.local
+```
+
+| Variable | Valor |
+| --- | --- |
+| `RESEND_API_KEY` | API key creada en el panel de Resend |
+| `CONTACT_TO_EMAIL` | Correo que recibe los mensajes |
+| `CONTACT_FROM_EMAIL` | Remitente; por defecto `Arcade Vault <onboarding@resend.dev>` |
+
+Sin un dominio verificado, Resend solo entrega al correo dueño de la cuenta: `CONTACT_TO_EMAIL` debe ser ese correo.
+
+Reinicia `npm run dev` después de cambiar `.env.local`.
